@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script src="./playgama-bridge.js"></script>
+    <script>
+      // Start the Playgama Bridge before any game code downloads or runs. Hosts
+      // may hand the SDK over a little after this file is parsed, so wait for it
+      // instead of assuming it is already on the page.
+      window.__nfBridgeReady = new Promise(function (resolve) {
+        var tries = 0;
+        (function poll() {
+          var bridge = window.bridge;
+          if (bridge && typeof bridge.initialize === 'function') {
+            var started;
+            try {
+              started = bridge.isInitialized ? Promise.resolve() : bridge.initialize();
+            } catch (error) {
+              window.__nfBridgeInit = 'failed: ' + String(error);
+              console.warn('[bridge] initialize failed', error);
+              resolve();
+              return;
+            }
+            Promise.resolve(started).then(
+              function () {
+                window.__nfBridgeInit = 'ok';
+                resolve();
+              },
+              function (error) {
+                window.__nfBridgeInit = 'failed: ' + String(error);
+                console.warn('[bridge] initialize failed', error);
+                resolve();
+              },
+            );
+            return;
+          }
+          if (tries++ > 24) {
+            window.__nfBridgeInit = 'missing';
+            resolve();
+            return;
+          }
+          window.setTimeout(poll, 250);
+        })();
+      });
+
+      // Safety net: if the game never reports readiness itself, report it from
+      // here after the menu has had time to draw.
+      (function reportSoon() {
+        var attempt = 0;
+        window.setTimeout(function tick() {
+          attempt += 1;
+          var bridge = window.bridge;
+          if (bridge && bridge.platform && !window.__nfReadySent) {
+            try {
+              bridge.platform.sendMessage('game_ready');
+              window.__nfReadySent = true;
+              return;
+            } catch (error) {
+              console.warn('[bridge] game_ready failed', error);
+            }
+          }
+          if (attempt < 6) window.setTimeout(tick, 4000);
+        }, 9000);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0D0E12" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>Nightfall — Street Racing &amp; Police Pursuit</title>
+    <meta
+      name="description"
+      content="Nightfall is a 3D street racing and police pursuit game. Duels against 15 wanted rivals, tune your ride in the garage, hit the nitrous and outrun escalating police chases."
+    />
+    <meta property="og:title" content="Nightfall — Street Racing &amp; Police Pursuit" />
+    <meta
+      property="og:description"
+      content="Nightfall is a 3D street racing and police pursuit game. Duels against 15 wanted rivals, tune your ride in the garage, hit the nitrous and outrun escalating police chases."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="./fonts.css" />
+    <style>html,body{color:#f8fafc;overscroll-behavior:none;background:#0d0e12;margin:0}#boot{letter-spacing:.35em;color:#94a3b8;text-transform:uppercase;place-items:center;font-family:Chakra Petch,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif;font-size:13px;font-weight:700;display:grid;position:fixed;top:0;bottom:0;left:0;right:0}</style>
+    <script type="module" crossorigin src="./index-BXoJz5xo.js"></script>
+    <link rel="stylesheet" crossorigin href="./index-BJyxW4S3.css">
+  </head>
+  <body class="bg-[#0D0E12] text-[#F8FAFC] antialiased selection:bg-amber-500 selection:text-black overflow-hidden">
+    <div id="root"><div id="boot">Loading</div></div>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "advertisement": {
+    "minimumDelayBetweenInterstitial": 60,
+    "interstitial": {
+      "disable": false,
+      "preloadOnStart": "race_completed",
+      "placementFallback": "race_completed",
+      "placements": [
+        {
+          "id": "race_completed"
+        }
+      ]
+    }
+  }
+}
