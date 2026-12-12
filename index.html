@@ -48,8 +48,10 @@
         var attempt = 0;
         window.setTimeout(function tick() {
           attempt += 1;
+          if (window.__nfReadySent) return;
+          if (window.__nfBridgeInit === 'missing' || (window.__nfBridgeInit && window.__nfBridgeInit.indexOf('failed:') === 0)) return;
           var bridge = window.bridge;
-          if (bridge && bridge.platform && !window.__nfReadySent) {
+          if (bridge && bridge.isInitialized && bridge.platform) {
             try {
               bridge.platform.sendMessage('game_ready');
               window.__nfReadySent = true;

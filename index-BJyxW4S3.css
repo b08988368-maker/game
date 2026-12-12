@@ -132,3 +132,11 @@ button,a,select,input[type="range"]{touch-action:manipulation}
   .nf-rib-navbtn{font-size:9.5px;letter-spacing:.01em;padding:0 2px}
   .nf-rib-race{padding:0 9px;font-size:10.5px}
 }
+.w-22{width:calc(var(--spacing) * 22)}
+.h-21{height:calc(var(--spacing) * 21)}
+.max-w-\[280px\]{max-width:280px}
+.text-cyan-300\/90{color:#53eafde6}
+@supports (color:color-mix(in lab, red, red)){.text-cyan-300\/90{color:color-mix(in oklab, var(--color-cyan-300) 90%, transparent)}}
+.text-cyan-300\/95{color:#53eafdf2}
+@supports (color:color-mix(in lab, red, red)){.text-cyan-300\/95{color:color-mix(in oklab, var(--color-cyan-300) 95%, transparent)}}
+@media (min-width:40rem){.sm\:w-28{width:calc(var(--spacing) * 28)}}
