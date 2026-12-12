@@ -10,6 +10,22 @@
           "id": "race_completed"
         }
       ]
+    },
+    "rewarded": {
+      "disable": false,
+      "preloadOnStart": "garage_cash",
+      "placementFallback": "garage_cash",
+      "placements": [
+        {
+          "id": "garage_cash"
+        },
+        {
+          "id": "double_payout"
+        },
+        {
+          "id": "free_upgrade"
+        }
+      ]
     }
   }
 }
