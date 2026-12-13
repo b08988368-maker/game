@@ -140,3 +140,546 @@ button,a,select,input[type="range"]{touch-action:manipulation}
 .text-cyan-300\/95{color:#53eafdf2}
 @supports (color:color-mix(in lab, red, red)){.text-cyan-300\/95{color:color-mix(in oklab, var(--color-cyan-300) 95%, transparent)}}
 @media (min-width:40rem){.sm\:w-28{width:calc(var(--spacing) * 28)}}
+
+/* nf-responsive-v2 */
+.nf-lbl-short { display: none; }
+.nf-vp-split .nf-lbl-long,
+.nf-vp-portrait .nf-lbl-long { display: none !important; }
+.nf-vp-split .nf-lbl-short,
+.nf-vp-portrait .nf-lbl-short { display: inline !important; }
+
+/* Hide verbose header text on compact desktop, split landscape, and portrait */
+.nf-vp-compact-desk .nf-hdr-label,
+.nf-vp-split .nf-hdr-label,
+.nf-vp-portrait .nf-hdr-label {
+  display: none !important;
+}
+
+.nf-vp-compact-desk .nf-hdr-btn,
+.nf-vp-split .nf-hdr-btn,
+.nf-vp-portrait .nf-hdr-btn {
+  min-height: 30px !important;
+  padding: 4px 7px !important;
+  font-size: 10.5px !important;
+}
+
+.nf-vp-compact-desk .nf-main-header {
+  padding: 5px 12px !important;
+  gap: 6px 10px !important;
+}
+
+/* Shared compact styling inside both Split Landscape and Portrait Phone */
+.nf-vp-split .nf-hdr-actions,
+.nf-vp-portrait .nf-hdr-actions {
+  gap: 4px !important;
+  flex-wrap: nowrap !important;
+}
+
+.nf-vp-split .nf-main-nav::-webkit-scrollbar,
+.nf-vp-portrait .nf-main-nav::-webkit-scrollbar,
+.nf-vp-split .nf-vis-bar > div:first-child::-webkit-scrollbar,
+.nf-vp-portrait .nf-vis-bar > div:first-child::-webkit-scrollbar {
+  display: none;
+}
+
+.nf-vp-split .nf-audio-bar,
+.nf-vp-portrait .nf-audio-bar {
+  gap: 4px !important;
+}
+.nf-vp-split .nf-audio-bar > button,
+.nf-vp-portrait .nf-audio-bar > button {
+  min-width: 32px !important;
+  min-height: 32px !important;
+  padding: 5px !important;
+}
+.nf-vp-split .nf-jukebox-btn,
+.nf-vp-portrait .nf-jukebox-btn {
+  max-width: 112px !important;
+  padding: 4px 7px !important;
+  font-size: 10px !important;
+}
+.nf-vp-split .nf-jukebox-btn > span:nth-child(2),
+.nf-vp-portrait .nf-jukebox-btn > span:nth-child(2) {
+  max-width: 58px;
+}
+.nf-vp-split .nf-jukebox-pop,
+.nf-vp-portrait .nf-jukebox-pop {
+  width: min(300px, calc(100vw - 1rem)) !important;
+  max-height: 55dvh !important;
+  top: 38px !important;
+}
+
+/* Compact hero floating chip when drawer/sheet/dyno is open */
+.nf-hero-compact {
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  padding: 5px 8px 0 !important;
+  gap: 6px !important;
+}
+.nf-hero-compact .nf-hero-card {
+  flex: 0 1 auto !important;
+  max-width: none !important;
+  padding: 4px 8px !important;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nf-hero-compact .nf-hero-extra-stats,
+.nf-hero-compact .nf-hero-boss,
+.nf-hero-compact .nf-hero-bounty,
+.nf-hero-compact .nf-hero-missions,
+.nf-hero-compact .nf-hero-perk,
+.nf-hero-compact .nf-hero-sep {
+  display: none !important;
+}
+.nf-hero-compact .nf-hero-cash-row {
+  flex-wrap: nowrap !important;
+  gap: 0 !important;
+  font-size: 11px !important;
+}
+.nf-hero-compact .nf-jukebox-btn > span:nth-child(2) {
+  display: none !important;
+}
+
+/* Prevent nested scroll traps inside compact sheets */
+.nf-vp-split .nf-sheet .max-h-\[300px\],
+.nf-vp-split .nf-sheet .max-h-\[305px\],
+.nf-vp-split .nf-sheet .max-h-\[240px\],
+.nf-vp-split .nf-sheet .max-h-\[188px\],
+.nf-vp-split .nf-sheet .max-h-\[178px\],
+.nf-vp-split .nf-sheet .max-h-48,
+.nf-vp-portrait .nf-sheet .max-h-\[300px\],
+.nf-vp-portrait .nf-sheet .max-h-\[305px\],
+.nf-vp-portrait .nf-sheet .max-h-\[240px\],
+.nf-vp-portrait .nf-sheet .max-h-\[188px\],
+.nf-vp-portrait .nf-sheet .max-h-\[178px\],
+.nf-vp-portrait .nf-sheet .max-h-48 {
+  max-height: none !important;
+  overflow-y: visible !important;
+  padding-right: 0 !important;
+}
+
+.nf-vp-split .nf-sheet-scroll,
+.nf-vp-portrait .nf-sheet-scroll {
+  padding: 8px 10px !important;
+}
+
+.nf-vp-split .nf-garage-bar,
+.nf-vp-portrait .nf-garage-bar {
+  gap: 5px !important;
+}
+.nf-vp-split .nf-garage-tabs,
+.nf-vp-portrait .nf-garage-tabs {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  width: 100% !important;
+}
+.nf-vp-split .nf-garage-tabs button,
+.nf-vp-portrait .nf-garage-tabs button {
+  min-height: 30px !important;
+  padding: 3px 6px !important;
+  font-size: 11px !important;
+}
+.nf-vp-split .nf-garage-stats,
+.nf-vp-portrait .nf-garage-stats {
+  padding: 5px 8px !important;
+  gap: 4px 6px !important;
+}
+.nf-vp-split .nf-garage-stats > div,
+.nf-vp-portrait .nf-garage-stats > div {
+  gap: 5px !important;
+  font-size: 10px !important;
+}
+.nf-vp-split .nf-vis-bar,
+.nf-vp-portrait .nf-vis-bar {
+  gap: 5px !important;
+  padding-bottom: 5px !important;
+}
+.nf-vp-split .nf-vis-bar > div:first-child,
+.nf-vp-portrait .nf-vis-bar > div:first-child {
+  width: 100%;
+  flex-wrap: nowrap !important;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 4px !important;
+}
+.nf-vp-split .nf-vis-bar > div:first-child button,
+.nf-vp-portrait .nf-vis-bar > div:first-child button {
+  flex: 1 0 auto;
+  white-space: nowrap;
+  padding: 4px 8px !important;
+  font-size: 10.5px !important;
+}
+.nf-vp-split .nf-vis-opt-grid,
+.nf-vp-portrait .nf-vis-opt-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 5px !important;
+}
+.nf-vp-split .nf-vis-opt-grid > button,
+.nf-vp-portrait .nf-vis-opt-grid > button {
+  padding: 6px 8px !important;
+  font-size: 11px !important;
+}
+.nf-vp-split .nf-vis-opt-grid > :not(:last-child),
+.nf-vp-portrait .nf-vis-opt-grid > :not(:last-child) {
+  margin-block-start: 0 !important;
+  margin-block-end: 0 !important;
+}
+
+.nf-vp-split .nf-bottom-meta,
+.nf-vp-portrait .nf-bottom-meta {
+  display: none !important;
+}
+
+/* ================================================================
+   MODE B: LANDSCAPE SPLIT (Phones Landscape & Short Wide Viewports)
+   w >= 580px && h < 590px (e.g. 667x375, 844x390, 858x505)
+   ================================================================ */
+.nf-vp-split .nf-main-header {
+  flex-wrap: nowrap !important;
+  padding: 4px 10px !important;
+  gap: 8px !important;
+}
+.nf-vp-split .nf-main-header > div:first-child {
+  font-size: 13.5px !important;
+  gap: 5px !important;
+}
+.nf-vp-split .nf-main-header > div:first-child span:last-child {
+  font-size: 10px !important;
+  padding: 1px 5px !important;
+}
+.nf-vp-split .nf-main-nav {
+  order: 0 !important;
+  width: auto !important;
+  flex: 1 1 auto !important;
+  min-width: 0;
+  gap: 10px !important;
+  padding-bottom: 0 !important;
+  font-size: 10.5px !important;
+  scrollbar-width: none;
+}
+.nf-vp-split .nf-main-nav button {
+  min-height: 28px !important;
+  padding: 2px 0 !important;
+}
+
+.nf-vp-split.nf-panel-open .nf-hero-row,
+.nf-vp-split.nf-dyno-open .nf-hero-row {
+  width: calc(100% - clamp(315px, 49%, 490px) - 10px);
+  justify-content: space-between;
+}
+.nf-vp-split.nf-panel-open .nf-jukebox-pop,
+.nf-vp-split.nf-dyno-open .nf-jukebox-pop {
+  left: 0 !important;
+  right: auto !important;
+}
+
+.nf-vp-split .nf-dyno-wrap {
+  position: absolute !important;
+  top: 6px !important;
+  right: 8px !important;
+  left: auto !important;
+  width: clamp(295px, 45%, 380px) !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  padding: 0 !important;
+}
+.nf-vp-split .nf-dyno-card {
+  width: 100% !important;
+  max-width: none !important;
+  max-height: 100% !important;
+}
+
+.nf-vp-split .nf-dock-wrap {
+  position: static !important;
+  width: 100%;
+  padding: 0 8px max(6px, env(safe-area-inset-bottom)) !important;
+  gap: 0 !important;
+}
+
+.nf-vp-split .nf-sheet-split {
+  position: absolute !important;
+  right: 8px !important;
+  width: clamp(315px, 49%, 490px) !important;
+  max-width: none !important;
+  max-height: none !important;
+  z-index: 15;
+}
+
+/* Override md/lg multi-column grids inside the 315-490px right-hand drawer */
+.nf-vp-split .nf-sheet-split .md\:grid-cols-12,
+.nf-vp-split .nf-sheet-split .md\:grid-cols-3 {
+  grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+.nf-vp-split .nf-sheet-split [class*="md:col-span-"] {
+  grid-column: span 1 / span 1 !important;
+}
+.nf-vp-split .nf-sheet-split .md\:grid-cols-5,
+.nf-vp-split .nf-sheet-split .sm\:grid-cols-4,
+.nf-vp-split .nf-sheet-split .lg\:grid-cols-4,
+.nf-vp-split .nf-sheet-split .lg\:grid-cols-5 {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+}
+
+.nf-vp-split .nf-bottom-bar {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 5px 8px !important;
+  gap: 6px !important;
+  flex-wrap: nowrap !important;
+}
+.nf-vp-split .nf-bottom-controls {
+  width: 100%;
+  flex-wrap: nowrap !important;
+  justify-content: space-between !important;
+  gap: 5px !important;
+}
+.nf-vp-split .nf-bottom-cam button {
+  padding: 3px 6px !important;
+  font-size: 9.5px !important;
+}
+.nf-vp-split .nf-bottom-controls > button,
+.nf-vp-split .nf-bottom-race {
+  min-height: 32px !important;
+  padding: 4px 9px !important;
+  font-size: 11px !important;
+}
+.nf-vp-split .nf-bottom-race {
+  flex: 1 1 auto !important;
+  max-width: 190px;
+}
+
+/* ================================================================
+   MODE C: PORTRAIT PHONE (w < 580px)
+   ================================================================ */
+.nf-vp-portrait .nf-main-header {
+  padding: 5px 8px !important;
+  gap: 3px 6px !important;
+}
+.nf-vp-portrait .nf-main-header > div:first-child {
+  font-size: 13px !important;
+  gap: 5px !important;
+}
+.nf-vp-portrait .nf-main-header > div:first-child span:last-child {
+  font-size: 9.5px !important;
+  padding: 1px 5px !important;
+}
+.nf-vp-portrait .nf-main-nav {
+  gap: 8px !important;
+  justify-content: space-between;
+  padding-bottom: 0 !important;
+  font-size: 10.5px !important;
+  scrollbar-width: none;
+}
+.nf-vp-portrait .nf-main-nav button {
+  min-height: 28px !important;
+  padding: 2px 0 !important;
+}
+.nf-vp-portrait .nf-hero-row {
+  padding: 5px 8px 0 !important;
+  gap: 6px !important;
+  flex-wrap: nowrap !important;
+}
+.nf-vp-portrait .nf-hero-card {
+  flex: 1 1 auto;
+  max-width: none !important;
+  min-width: 0;
+  padding: 5px 8px !important;
+}
+.nf-vp-portrait .nf-hero-compact .nf-hero-card {
+  justify-content: space-between;
+  gap: 6px;
+}
+.nf-vp-portrait .nf-hero-compact .nf-hero-card > div:first-child {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.nf-vp-portrait .nf-hero-compact .nf-hero-class {
+  display: none !important;
+}
+.nf-vp-portrait .nf-hero-compact .nf-hero-cash-row {
+  flex-shrink: 0;
+}
+.nf-vp-portrait .nf-dyno-wrap {
+  align-items: flex-end !important;
+  justify-content: center !important;
+  padding: 4px 8px 6px !important;
+}
+.nf-vp-portrait .nf-dyno-card {
+  max-width: 100% !important;
+  max-height: 60% !important;
+}
+@media (max-width: 430px) {
+  .nf-vp-portrait .nf-jukebox-btn > span:nth-child(2) {
+    display: none !important;
+  }
+}
+.nf-vp-portrait .nf-dock-wrap {
+  width: 100%;
+  padding-left: 6px !important;
+  padding-right: 6px !important;
+  padding-bottom: max(6px, env(safe-area-inset-bottom)) !important;
+  gap: 5px !important;
+}
+.nf-vp-portrait .nf-sheet {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+.nf-vp-portrait .nf-garage-wide .grid {
+  gap: 6px !important;
+}
+.nf-vp-portrait .nf-bottom-bar {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 6px 8px !important;
+  gap: 5px !important;
+}
+.nf-vp-portrait .nf-bottom-controls {
+  width: 100%;
+  justify-content: space-between !important;
+  gap: 4px !important;
+}
+.nf-vp-portrait .nf-bottom-cam {
+  gap: 2px !important;
+}
+.nf-vp-portrait .nf-bottom-cam button {
+  padding: 3px 5px !important;
+  font-size: 9.5px !important;
+}
+.nf-vp-portrait .nf-bottom-controls > button {
+  min-height: 34px !important;
+  padding: 5px 8px !important;
+  font-size: 10.5px !important;
+}
+.nf-vp-portrait .nf-bottom-race {
+  flex: 1 1 auto !important;
+  min-height: 34px !important;
+  padding: 5px 10px !important;
+  font-size: 11px !important;
+}
+
+/* Modals compact spacing on phones & short landscape viewports */
+@media (max-width: 767px), (max-height: 589px) {
+  .nf-settings-head {
+    padding: 8px 12px !important;
+  }
+  .nf-settings-head h2 {
+    font-size: 15px !important;
+  }
+  .nf-settings-tabs {
+    padding: 6px 10px !important;
+    gap: 4px !important;
+  }
+  .nf-settings-tabs button {
+    min-height: 32px !important;
+    font-size: 10.5px !important;
+    padding: 4px 6px !important;
+  }
+  .nf-settings-body {
+    padding: 10px 12px !important;
+  }
+  .nf-settings-foot {
+    padding: 8px 12px !important;
+  }
+}
+
+/* Keep 1080px–1380px laptops/desktops (e.g. 1280x720) on a single clean header & bottom bar row */
+@media (min-width: 1080px) and (max-width: 1380px) {
+  .nf-vp-desktop .nf-main-header {
+    flex-wrap: nowrap !important;
+    padding: 6px 14px !important;
+    gap: 10px !important;
+  }
+  .nf-vp-desktop .nf-main-nav {
+    gap: 14px !important;
+  }
+  .nf-vp-desktop .nf-hdr-actions {
+    flex-wrap: nowrap !important;
+    gap: 5px !important;
+  }
+  .nf-vp-desktop .nf-hdr-label {
+    display: none !important;
+  }
+  .nf-vp-desktop .nf-hdr-btn {
+    min-height: 34px !important;
+    padding: 5px 8px !important;
+    font-size: 11px !important;
+  }
+}
+
+@media (max-width: 1380px) {
+  .nf-vp-desktop .nf-bottom-bar {
+    flex-wrap: nowrap !important;
+    padding: 6px 12px !important;
+    gap: 8px !important;
+  }
+  .nf-vp-desktop .nf-bottom-meta {
+    gap: 8px !important;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .nf-vp-desktop .nf-bottom-meta > div:last-child {
+    max-width: 185px;
+  }
+  .nf-vp-desktop .nf-bottom-controls {
+    flex-wrap: nowrap !important;
+    gap: 5px !important;
+    flex-shrink: 0;
+  }
+  .nf-vp-desktop .nf-bottom-cam button {
+    padding: 4px 6px !important;
+  }
+  .nf-vp-desktop .nf-bottom-controls > button {
+    min-height: 36px !important;
+    padding: 6px 9px !important;
+  }
+  .nf-vp-desktop .nf-bottom-race {
+    min-height: 36px !important;
+    padding: 6px 14px !important;
+  }
+}
+
+@media (max-width: 960px) {
+  .nf-vp-compact-desk .nf-bottom-meta {
+    display: none !important;
+  }
+  .nf-vp-compact-desk .nf-bottom-controls {
+    width: 100%;
+    justify-content: space-between !important;
+  }
+}
+
+/* Narrow landscape split phones (e.g. 667x375): fit all 5 nav tabs cleanly on 1 row without scroll clipping */
+@media (max-width: 760px) {
+  .nf-vp-split .nf-main-header {
+    padding: 4px 6px !important;
+    gap: 5px !important;
+  }
+  .nf-vp-split .nf-main-header > div:first-child {
+    font-size: 11.5px !important;
+    gap: 3px !important;
+  }
+  .nf-vp-split .nf-main-header > div:first-child span:last-child {
+    font-size: 9px !important;
+    padding: 1px 4px !important;
+  }
+  .nf-vp-split .nf-main-nav {
+    gap: 5px !important;
+    font-size: 9px !important;
+  }
+  .nf-vp-split .nf-hdr-actions {
+    gap: 3px !important;
+  }
+  .nf-vp-split .nf-hdr-btn {
+    min-height: 28px !important;
+    padding: 3px 5px !important;
+    font-size: 9.5px !important;
+    gap: 3px !important;
+  }
+}
+
+
