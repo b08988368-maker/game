@@ -368,16 +368,18 @@ button,a,select,input[type="range"]{touch-action:manipulation}
 .nf-vp-split.nf-dyno-open .nf-hero-row {
   width: calc(100% - clamp(315px, 49%, 490px) - 10px);
   justify-content: space-between;
+  flex-wrap: wrap !important;
+  gap: 4px !important;
 }
 .nf-vp-split.nf-panel-open .nf-jukebox-pop,
 .nf-vp-split.nf-dyno-open .nf-jukebox-pop {
-  left: 0 !important;
-  right: auto !important;
+  right: 0 !important;
+  left: auto !important;
+  max-width: calc(100vw - clamp(315px, 49%, 490px) - 24px) !important;
 }
 
 .nf-vp-split .nf-dyno-wrap {
   position: absolute !important;
-  top: 6px !important;
   right: 8px !important;
   left: auto !important;
   width: clamp(295px, 45%, 380px) !important;
@@ -480,16 +482,20 @@ button,a,select,input[type="range"]{touch-action:manipulation}
 }
 .nf-vp-portrait .nf-hero-row {
   padding: 5px 8px 0 !important;
-  gap: 6px !important;
+  gap: 4px 6px !important;
+  flex-wrap: wrap !important;
+}
+.nf-vp-portrait .nf-hero-row.nf-hero-compact {
   flex-wrap: nowrap !important;
 }
 .nf-vp-portrait .nf-hero-card {
-  flex: 1 1 auto;
+  flex: 1 1 200px;
   max-width: none !important;
   min-width: 0;
   padding: 5px 8px !important;
 }
 .nf-vp-portrait .nf-hero-compact .nf-hero-card {
+  flex: 1 1 auto;
   justify-content: space-between;
   gap: 6px;
 }
@@ -512,7 +518,7 @@ button,a,select,input[type="range"]{touch-action:manipulation}
   max-width: 100% !important;
   max-height: 60% !important;
 }
-@media (max-width: 430px) {
+@media (max-width: 520px) {
   .nf-vp-portrait .nf-jukebox-btn > span:nth-child(2) {
     display: none !important;
   }
@@ -522,7 +528,7 @@ button,a,select,input[type="range"]{touch-action:manipulation}
   padding-left: 6px !important;
   padding-right: 6px !important;
   padding-bottom: max(6px, env(safe-area-inset-bottom)) !important;
-  gap: 5px !important;
+  gap: 4px !important;
 }
 .nf-vp-portrait .nf-sheet {
   width: 100% !important;
@@ -534,8 +540,8 @@ button,a,select,input[type="range"]{touch-action:manipulation}
 .nf-vp-portrait .nf-bottom-bar {
   width: 100% !important;
   max-width: 100% !important;
-  padding: 6px 8px !important;
-  gap: 5px !important;
+  padding: 5px 6px !important;
+  gap: 4px !important;
 }
 .nf-vp-portrait .nf-bottom-controls {
   width: 100%;
@@ -546,19 +552,19 @@ button,a,select,input[type="range"]{touch-action:manipulation}
   gap: 2px !important;
 }
 .nf-vp-portrait .nf-bottom-cam button {
-  padding: 3px 5px !important;
+  padding: 2px 5px !important;
   font-size: 9.5px !important;
 }
 .nf-vp-portrait .nf-bottom-controls > button {
-  min-height: 34px !important;
-  padding: 5px 8px !important;
-  font-size: 10.5px !important;
+  min-height: 30px !important;
+  padding: 4px 7px !important;
+  font-size: 10px !important;
 }
 .nf-vp-portrait .nf-bottom-race {
   flex: 1 1 auto !important;
-  min-height: 34px !important;
-  padding: 5px 10px !important;
-  font-size: 11px !important;
+  min-height: 30px !important;
+  padding: 4px 8px !important;
+  font-size: 10.5px !important;
 }
 
 /* Modals compact spacing on phones & short landscape viewports */
@@ -682,4 +688,190 @@ button,a,select,input[type="range"]{touch-action:manipulation}
   }
 }
 
+/* ================================================================
+   MOBILE UX, MODAL STACKING & MISSING UTILITY CLASSES
+   ================================================================ */
+.nf-modal-backdrop {
+  z-index: 9995;
+  background-color: rgba(6, 7, 11, 0.88);
+}
+.nf-modal-body,
+.nf-sheet-scroll,
+.nf-settings-body {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.z-\[90\] { z-index: 90; }
+.z-\[9995\] { z-index: 9995; }
+.z-\[10000\] { z-index: 10000; }
+
+.bg-\[\#06070B\] { background-color: #06070B; }
+.bg-\[\#06070B\]\/88 { background-color: rgba(6, 7, 11, 0.88); }
+.bg-\[\#07080B\]\/92 { background-color: rgba(7, 8, 11, 0.92); }
+.bg-\[\#11151E\]\/60 { background-color: rgba(17, 21, 30, 0.6); }
+.bg-\[\#171E2C\] { background-color: #171E2C; }
+.bg-black\/70 { background-color: rgba(0, 0, 0, 0.7); }
+.bg-black\/88 { background-color: rgba(0, 0, 0, 0.88); }
+.bg-emerald-500\/18 { background-color: rgba(16, 185, 129, 0.18); }
+.hover\:bg-\[\#222B3F\]:hover { background-color: #222B3F; }
+.hover\:bg-cyan-500\/30:hover { background-color: rgba(6, 182, 212, 0.3); }
+.hover\:bg-white\/22:hover { background-color: rgba(255, 255, 255, 0.22); }
+.border-red-400\/80 { border-color: rgba(248, 113, 113, 0.8); }
+.border-red-500\/30 { border-color: rgba(239, 68, 68, 0.3); }
+.hover\:border-white\/25:hover { border-color: rgba(255, 255, 255, 0.25); }
+.active\:border-amber-400:active { border-color: #fbbf24; }
+.ring-red-400\/45 { --tw-ring-color: rgba(248, 113, 113, 0.45); }
+.text-emerald-400\/90 { color: rgba(52, 211, 153, 0.9); }
+.text-red-400\/80 { color: rgba(248, 113, 113, 0.8); }
+
+.w-7 { width: calc(var(--spacing, 0.25rem) * 7); }
+.w-18 { width: calc(var(--spacing, 0.25rem) * 18); }
+.h-17 { height: calc(var(--spacing, 0.25rem) * 17); }
+.w-\[96\%\] { width: 96%; }
+.w-\[128px\] { width: 128px; }
+.max-w-\[1260px\] { max-width: 1260px; }
+.max-w-\[96vw\] { max-width: 96vw; }
+.max-w-\[95vw\] { max-width: 95vw; }
+.max-w-\[92vw\] { max-width: 92vw; }
+.max-w-\[54vw\] { max-width: 54vw; }
+.max-w-\[44vw\] { max-width: 44vw; }
+.max-w-\[calc\(100\%-1\.5rem\)\] { max-width: calc(100% - 1.5rem); }
+.max-w-full { max-width: 100%; }
+.max-h-full { max-height: 100%; }
+.max-h-\[84dvh\] { max-height: 84dvh; }
+.max-h-\[86dvh\] { max-height: 86dvh; }
+.max-h-\[calc\(100dvh-6rem\)\] { max-height: calc(100dvh - 6rem); }
+.min-h-\[30px\] { min-height: 30px; }
+.min-w-\[36px\] { min-width: 36px; }
+.min-w-\[38px\] { min-width: 38px; }
+.min-w-\[118px\] { min-width: 118px; }
+.min-w-\[160px\] { min-width: 160px; }
+.min-w-\[180px\] { min-width: 180px; }
+
+.top-2 { top: calc(var(--spacing, 0.25rem) * 2); }
+.right-2\.5 { right: calc(var(--spacing, 0.25rem) * 2.5); }
+.bottom-11 { bottom: calc(var(--spacing, 0.25rem) * 11); }
+.bottom-28 { bottom: calc(var(--spacing, 0.25rem) * 28); }
+.bottom-36 { bottom: calc(var(--spacing, 0.25rem) * 36); }
+.-m-1 { margin: calc(var(--spacing, 0.25rem) * -1); }
+.gap-3\.5 { gap: calc(var(--spacing, 0.25rem) * 3.5); }
+.pb-1\.5 { padding-bottom: calc(var(--spacing, 0.25rem) * 1.5); }
+.py-0\.2 { padding-block: calc(var(--spacing, 0.25rem) * 0.2); }
+.tracking-\[0\.2em\] { letter-spacing: 0.2em; }
+.overscroll-contain { overscroll-behavior: contain; }
+.cursor-not-allowed { cursor: not-allowed; }
+.opacity-35 { opacity: 0.35; }
+.opacity-45 { opacity: 0.45; }
+.opacity-60 { opacity: 0.6; }
+.disabled\:opacity-45:disabled { opacity: 0.45; }
+.duration-700 { transition-duration: 700ms; }
+.transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.shadow-xl { box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); }
+.drop-shadow-\[0_4px_16px_rgba\(0\,0\,0\,0\.95\)\] { filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.95)); }
+
+@media (min-width: 40rem) {
+  .sm\:max-w-sm { max-width: 24rem; }
+  .sm\:max-w-md { max-width: 28rem; }
+  .sm\:max-w-lg { max-width: 32rem; }
+  .sm\:max-w-xl { max-width: 36rem; }
+  .sm\:max-w-2xl { max-width: 42rem; }
+  .sm\:max-h-\[90dvh\] { max-height: 90dvh; }
+  .sm\:max-h-\[92dvh\] { max-height: 92dvh; }
+  .sm\:min-h-\[38px\] { min-height: 38px; }
+  .sm\:min-w-\[44px\] { min-width: 44px; }
+  .sm\:min-w-\[146px\] { min-width: 146px; }
+  .sm\:h-15 { height: calc(var(--spacing, 0.25rem) * 15); }
+  .sm\:p-5 { padding: calc(var(--spacing, 0.25rem) * 5); }
+  .sm\:py-3 { padding-block: calc(var(--spacing, 0.25rem) * 3); }
+  .sm\:py-4 { padding-block: calc(var(--spacing, 0.25rem) * 4); }
+  .sm\:pt-2 { padding-top: calc(var(--spacing, 0.25rem) * 2); }
+  .sm\:gap-x-3 { column-gap: calc(var(--spacing, 0.25rem) * 3); }
+  .sm\:text-\[10px\] { font-size: 10px; }
+  .sm\:top-3 { top: calc(var(--spacing, 0.25rem) * 3); }
+  .sm\:right-6 { right: calc(var(--spacing, 0.25rem) * 6); }
+  .sm\:bottom-3 { bottom: calc(var(--spacing, 0.25rem) * 3); }
+  .sm\:space-y-3 > :not(:last-child) { margin-bottom: calc(var(--spacing, 0.25rem) * 3); }
+}
+
+@media (max-width: 767px), (max-height: 589px) {
+  .nf-modal-backdrop {
+    padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)) !important;
+  }
+  .nf-modal-card,
+  .nf-settings {
+    width: 100% !important;
+    max-width: min(560px, calc(100vw - 16px)) !important;
+    max-height: min(84dvh, calc(100dvh - 16px)) !important;
+  }
+  .nf-modal-head {
+    padding: 8px 12px !important;
+  }
+  .nf-modal-body {
+    padding: 10px 12px !important;
+  }
+  .nf-modal-foot {
+    padding: 8px 12px !important;
+  }
+  .nf-tuning-panel {
+    top: 8px !important;
+    right: 8px !important;
+    bottom: 8px !important;
+    width: min(320px, calc(100vw - 16px)) !important;
+    max-width: calc(100vw - 16px) !important;
+    max-height: calc(100dvh - 16px) !important;
+  }
+  .nf-jukebox-pop {
+    max-width: calc(100vw - 16px) !important;
+    max-height: 50dvh !important;
+  }
+  .nf-sheet-scroll {
+    padding: 8px 10px !important;
+  }
+}
+
+@media (max-width: 579px) {
+  .nf-vp-portrait .nf-hdr-actions {
+    flex-wrap: wrap !important;
+    gap: 3px !important;
+    justify-content: flex-end !important;
+  }
+  .nf-vp-portrait .nf-hdr-btn {
+    min-height: 28px !important;
+    padding: 3px 6px !important;
+    font-size: 10px !important;
+    gap: 3px !important;
+  }
+  .nf-vp-portrait .nf-main-header > div:first-child {
+    font-size: 12px !important;
+    gap: 4px !important;
+  }
+  .nf-vp-portrait .nf-sheet {
+    max-width: 100% !important;
+  }
+  .nf-telemetry-wrap {
+    width: clamp(128px, calc(100vw - 188px), 178px) !important;
+    max-width: calc(100vw - 188px) !important;
+  }
+  .nf-toolbar {
+    width: auto !important;
+    max-width: 118px !important;
+    gap: 3px !important;
+  }
+  .nf-toolbar > button {
+    padding: 4px 5px !important;
+    min-height: 28px !important;
+    font-size: 10px !important;
+  }
+}
+
+@media (pointer: coarse) {
+  .nf-modal-card input,
+  .nf-modal-card textarea,
+  .nf-modal-card select,
+  .nf-settings input,
+  .nf-settings select {
+    font-size: 16px !important;
+  }
+}
 
